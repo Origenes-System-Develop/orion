@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E4E8C">
+<title>{% block titulo %}Órion{% endblock %} — {{ escola }}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E4E8C'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23F5A623'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/orion.css">
+{% block cabecalho %}{% endblock %}
+</head>
+<body>
+<div class="faixa nao-imprimir"><div><span>{{ escola }}</span><span>Sistema de gestão escolar</span></div></div>
+<header class="cabecalho">
+  <div class="miolo">
+    <a class="marca" href="/"><span class="logo">✦</span><span>Órion<small>Gestão da escola</small></span></a>
+    {% if usuario %}
+    <nav class="menu" aria-label="Sistemas">
+      <a href="/" class="{{ 'ativo' if request.url.path == '/' }}">Início</a>
+      {% for m in modulos %}<a href="{{ m.url }}" class="{{ 'ativo' if request.url.path.startswith(m.url) }}">{{ m.curto or m.nome }}</a>{% endfor %}
+      {% if usuario.admin %}<a href="/admin" class="{{ 'ativo' if request.url.path.startswith('/admin') }}">Administração</a>{% endif %}
+    </nav>
+    <div class="usuario"><a href="/conta">{{ usuario.nome.split(' ')[0] }}</a><a class="sair" href="/sair">Sair</a></div>
+    {% endif %}
+  </div>
+</header>
+<div class="pagina">
+{% if usuario and not sem_menu and request.url.path != '/' %}
+<div class="titulo-faixa nao-imprimir"><div class="miolo"><p class="migalha"><a href="/">Início</a>{% block migalha %}{% endblock %}</p></div></div>
+{% endif %}
+<main>
+{% for a in avisos %}<div class="aviso {{ a.tipo }}" role="alert">{{ a.texto }}</div>{% endfor %}
+{% block conteudo %}{% endblock %}
+</main>
+</div>
+<footer class="rodape nao-imprimir"><strong>Órion</strong> · {{ escola }}<br>Se algo não funcionar, procure a pessoa responsável pelo sistema.</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

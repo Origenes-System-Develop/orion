@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Ficha pronta{% endblock %}
+{% block migalha %} · <a href="/deliberacao">Ficha de deliberação</a>{% endblock %}
+{% block conteudo %}
+<h1>Ficha pronta!</h1>
+<div class="cartao">
+  <h2>{{ f.nome_aluno }}</h2>
+  <p>
+    <b>RA:</b> {{ f.ra }} · <b>Ano letivo:</b> {{ f.ano_letivo }}<br>
+    <b>Turma:</b> {{ f.turma or d.serie or '—' }} · <b>Situação:</b> <span class="etq {{ 'ok' if f.situacao == 'Aprovado' else ('erro' if f.situacao == 'Reprovado' else '') }}">{{ f.situacao }}</span><br>
+    <b>Escola:</b> {{ d.escola or '—' }}
+  </p>
+  <p>Matérias lidas do boletim: <b>{{ (d.materias or [])|length }}</b>{% if d.curso_tecnico %} · Curso técnico: <b>{{ d.curso_tecnico.curso }}</b>{% endif %}</p>
+  <p class="pequeno">Confira o nome e o RA acima antes de imprimir. Se não for o aluno certo, volte e envie o boletim correto.</p>
+  <a class="botao grande destaque" href="/deliberacao/ficha/{{ f.id }}/baixar">⬇ Baixar a ficha (Excel)</a>
+  <a class="botao sec" href="/deliberacao">Fazer outra ficha</a>
+</div>
+{% endblock %}

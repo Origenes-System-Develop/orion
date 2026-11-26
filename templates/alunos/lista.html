@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Alunos{% endblock %}
+{% block conteudo %}
+<h1>Alunos <span class="pequeno">({{ total }} cadastrados)</span></h1>
+<a class="botao" href="/alunos/novo">+ Cadastrar aluno</a>
+<a class="botao sec" href="/alunos/importar">Importar planilha</a>
+<form method="get" class="linha" style="margin:.8rem 0">
+  <input type="search" name="busca" value="{{ busca }}" placeholder="Nome ou RA">
+  <select name="turma"><option value="">Todas as turmas</option>{% for t in turmas %}<option {{ 'selected' if t == turma else '' }}>{{ t }}</option>{% endfor %}</select>
+  <button type="submit">Buscar</button>
+</form>
+<div class="tabela-rolar"><table>
+<tr><th>Nome</th><th>RA</th><th>Turma</th><th>Nascimento</th><th></th></tr>
+{% for a in alunos %}<tr><td>{{ a.nome }}</td><td>{{ a.ra }}{{ '-' ~ a.digito if a.digito else '' }}</td><td>{{ a.turma }}</td><td>{{ a.nascimento|data_br }}</td>
+<td><a class="botao sec" href="/alunos/{{ a.id }}/editar">Editar</a>
+<form method="post" action="/alunos/{{ a.id }}/remover" style="display:inline" onsubmit="return confirm('Remover {{ a.nome|replace("'", "") }} da lista?')"><button class="sec" type="submit">Remover</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nenhum aluno encontrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

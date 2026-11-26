@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico do aluno{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1>Histórico do aluno</h1>
+<form method="get" class="cartao" style="max-width:640px">
+  <label for="ra">RA do aluno</label><input type="text" id="ra" name="ra" value="{{ ra }}" inputmode="numeric" autofocus>
+  <p><button type="submit">Buscar</button></p>
+</form>
+{% if aluno %}
+<h2>{{ aluno.nome }} <span class="pequeno">{{ aluno.turma }}</span></h2>
+<div class="tabela-rolar"><table>
+<tr><th>Livro</th><th>Emprestado</th><th>Prazo</th><th>Devolvido</th></tr>
+{% for h in hist %}<tr><td>{{ h.titulo }} <span class="pequeno">{{ h.codigo }}</span></td><td>{{ h.data_emprestimo|data_br }}</td><td>{{ h.data_prevista|data_br }}</td>
+<td>{% if h.data_devolucao %}{{ h.data_devolucao|data_br }}{% else %}<span class="etq {{ 'erro' if h.atraso else 'alerta' }}">{{ 'atrasado ' ~ h.atraso ~ ' dia(s)' if h.atraso else 'com o aluno' }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Este aluno nunca pegou livros.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

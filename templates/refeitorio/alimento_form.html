@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar alimento' if item else 'Novo alimento' }}{% endblock %}
+{% block migalha %} · <a href="/refeitorio">Refeitório</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar alimento' if item else 'Novo alimento' }}</h1>
+<form method="post" action="/refeitorio/alimentos/salvar" class="cartao" style="max-width:700px">
+  <input type="hidden" name="id" value="{{ item.id if item else '' }}">
+  <label for="nome">Nome do alimento</label><input type="text" id="nome" name="nome" value="{{ item.nome if item else '' }}" required autofocus placeholder="Ex.: Arroz">
+  <div class="linha">
+    <div><label for="categoria">Tipo <span class="dica">(opcional)</span></label><input type="text" id="categoria" name="categoria" value="{{ item.categoria or '' if item else '' }}" placeholder="Ex.: Grãos, Limpeza"></div>
+    <div><label for="unidade">Medido em</label><select id="unidade" name="unidade">{% for k, v in unidades.items() %}<option value="{{ k }}" {{ 'selected' if item and item.unidade == k else '' }}>{{ v }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="cartao"><p><b>Embalagem</b> <span class="dica">(opcional — permite digitar “1 saco e 1/3”)</span></p>
+  <div class="linha">
+    <div><label for="embalagem_nome">Nome da embalagem</label><input type="text" id="embalagem_nome" name="embalagem_nome" value="{{ item.embalagem_nome or '' if item else '' }}" placeholder="saco, caixa, pacote…"></div>
+    <div><label for="embalagem_qtd">Quanto cabe em 1 embalagem</label><input type="text" id="embalagem_qtd" name="embalagem_qtd" value="{{ item.embalagem_qtd|numero_br(3) if item and item.embalagem_qtd else '' }}" placeholder="Ex.: 5" inputmode="decimal"></div>
+  </div></div>
+  <div class="linha">
+    <div><label for="estoque_min">Estoque mínimo <span class="dica">(avisa abaixo disso)</span></label><input type="text" id="estoque_min" name="estoque_min" value="{{ item.estoque_min|numero_br(3) if item else '' }}" inputmode="decimal"></div>
+    <div><label for="estoque_ideal">Estoque ideal <span class="dica">(opcional — para o pedido)</span></label><input type="text" id="estoque_ideal" name="estoque_ideal" value="{{ item.estoque_ideal|numero_br(3) if item and item.estoque_ideal else '' }}" inputmode="decimal"></div>
+  </div>
+  <p><button class="grande" type="submit">Salvar</button> <a class="botao sec" href="/refeitorio">Cancelar</a></p>
+</form>
+{% endblock %}

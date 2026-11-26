@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set sem_menu = true %}
+{% block titulo %}Meu ponto{% endblock %}
+{% block conteudo %}
+<h1 class="centro">Olá, {{ f.nome.split(' ')[0] }}!</h1>
+<div class="cartao centro">
+  <p>Mostre este QR code para o leitor na entrada.<br><span class="pequeno">Ele muda sozinho a cada 30 segundos.</span></p>
+  <div id="qr" style="min-height:300px"></div>
+  <p class="pequeno">Muda em <b id="resta">…</b> s</p>
+</div>
+<h2>Hoje</h2>
+<ul id="marcas">{% for m in marcas %}<li>{{ m.hora }} — {{ 'Entrada' if m.tipo == 'entrada' else 'Saída' }}</li>{% else %}<li>Nenhum registro ainda.</li>{% endfor %}</ul>
+{% endblock %}
+{% block scripts %}
+<script>
+let resta = 0;
+async function carregar() {
+  try {
+    const j = await (await fetch("/meu-ponto/{{ token }}/qr")).json();
+    document.getElementById("qr").innerHTML = j.svg; resta = j.resta;
+    const ul = document.getElementById("marcas"); ul.innerHTML = "";
+    (j.marcas.length ? j.marcas : [null]).forEach(m => { const li = document.createElement("li"); li.textContent = m ? m.hora + " — " + (m.tipo === "entrada" ? "Entrada" : "Saída") : "Nenhum registro ainda."; ul.append(li); });
+  } catch (e) {}
+}
+setInterval(() => { resta--; document.getElementById("resta").textContent = Math.max(resta, 0); if (resta <= 0) carregar(); }, 1000);
+carregar();
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar livro' if item else 'Cadastrar livro' }}{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a> · <a href="/biblioteca/livros">Livros</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar livro' if item else 'Cadastrar livro' }}</h1>
+<form method="post" action="/biblioteca/livros/salvar" class="cartao" style="max-width:700px">
+  <input type="hidden" name="id" value="{{ item.id if item else '' }}">
+  <label for="titulo">Título</label><input type="text" id="titulo" name="titulo" value="{{ item.titulo if item else '' }}" required autofocus>
+  <label for="autor">Autor</label><input type="text" id="autor" name="autor" value="{{ item.autor or '' if item else '' }}">
+  <div class="linha">
+    <div><label for="editora">Editora</label><input type="text" id="editora" name="editora" value="{{ item.editora or '' if item else '' }}"></div>
+    <div><label for="ano">Ano</label><input type="text" id="ano" name="ano" value="{{ item.ano or '' if item else '' }}"></div>
+  </div>
+  <div class="linha">
+    <div><label for="assunto">Assunto <span class="dica">(ex.: Romance, Ciências)</span></label><input type="text" id="assunto" name="assunto" value="{{ item.assunto or '' if item else '' }}"></div>
+    <div><label for="isbn">ISBN <span class="dica">(opcional)</span></label><input type="text" id="isbn" name="isbn" value="{{ item.isbn or '' if item else '' }}"></div>
+  </div>
+  {% if not item %}<label for="quantidade">Quantos exemplares (cópias) a escola tem?</label><input type="number" id="quantidade" name="quantidade" value="1" min="1" max="200">{% endif %}
+  <p><button class="grande" type="submit">Salvar</button> <a class="botao sec" href="/biblioteca/livros">Cancelar</a></p>
+</form>
+{% endblock %}

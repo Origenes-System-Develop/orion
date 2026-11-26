@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Funcionários{% endblock %}
+{% block migalha %} · <a href="/ponto">Ponto</a>{% endblock %}
+{% block conteudo %}
+<h1>Funcionários</h1>
+<a class="botao" href="/ponto/funcionarios/novo">+ Cadastrar funcionário</a>
+<div class="tabela-rolar"><table>
+<tr><th>Nome</th><th>Cargo</th><th></th></tr>
+{% for f in lista %}<tr><td>{{ f.nome }} {% if not f.ativo %}<span class="etq erro">desativado</span>{% endif %}</td><td>{{ f.cargo or '' }}</td>
+<td><a class="botao sec" href="/ponto/funcionarios/{{ f.id }}">Abrir</a></td></tr>
+{% else %}<tr><td colspan="3" class="vazio">Nenhum funcionário cadastrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

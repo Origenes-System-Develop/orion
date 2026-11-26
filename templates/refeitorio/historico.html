@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico do estoque{% endblock %}
+{% block migalha %} · <a href="/refeitorio">Refeitório</a>{% endblock %}
+{% block conteudo %}
+<h1>Histórico do estoque</h1>
+<div class="tabela-rolar"><table>
+<tr><th>Quando</th><th>Alimento</th><th>O quê</th><th>Quantidade</th><th>Quem</th></tr>
+{% for m in lista %}<tr><td>{{ m.quando|data_hora_br }}</td><td>{{ m.nome }}</td><td>{{ tipos[m.tipo].split(' (')[0] }}</td><td>{{ '+' if m.quantidade > 0 else '' }}{{ m.quantidade|numero_br(3) }} {{ m.unidade }}</td><td>{{ m.usuario_nome or '' }}</td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nada registrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

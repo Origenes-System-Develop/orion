@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Livros{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1>Livros</h1>
+<a class="botao" href="/biblioteca/livros/novo">+ Cadastrar livro</a>
+<a class="botao sec" href="/biblioteca/etiquetas">🏷 Imprimir etiquetas</a>
+<form method="get" style="margin:.8rem 0"><input type="search" name="busca" value="{{ busca }}" placeholder="Título, autor, assunto ou código" autofocus> <button type="submit">Buscar</button></form>
+<div class="tabela-rolar"><table>
+<tr><th>Título</th><th>Autor</th><th>Na estante</th><th></th></tr>
+{% for l in lista %}<tr><td><a href="/biblioteca/livros/{{ l.id }}">{{ l.titulo }}</a></td><td>{{ l.autor or '' }}</td><td>{{ l.disponiveis or 0 }} de {{ l.total }}</td>
+<td><a class="botao sec" href="/biblioteca/livros/{{ l.id }}">Abrir</a></td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Nenhum livro encontrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Etiquetas{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1 class="nao-imprimir">Etiquetas dos livros</h1>
+<form method="get" class="nao-imprimir cartao">
+  <label for="desde">Imprimir a partir do código <span class="dica">(deixe em branco para todos)</span></label>
+  <input type="text" id="desde" name="desde" value="{{ desde }}" placeholder="L00001" style="max-width:14rem">
+  <button type="submit">Mostrar</button>
+  <button type="button" class="destaque" onclick="window.print()">🖨 Imprimir</button>
+</form>
+<div>
+{% for e in lista %}<div class="etiqueta">{{ e.qr }}<b>{{ e.codigo }}</b><br>{{ e.titulo[:40] }}</div>{% else %}<p class="vazio">Nenhum exemplar.</p>{% endfor %}
+</div>
+{% endblock %}

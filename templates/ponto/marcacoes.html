@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Corrigir marcações{% endblock %}
+{% block migalha %} · <a href="/ponto">Ponto</a>{% endblock %}
+{% block conteudo %}
+<h1>Corrigir marcações</h1>
+<form method="get" class="cartao linha">
+  <div><label for="funcionario">Funcionário</label>
+  <select id="funcionario" name="funcionario"><option value="">Escolha…</option>{% for x in funcs %}<option value="{{ x.id }}" {{ 'selected' if f and f.id == x.id else '' }}>{{ x.nome }}</option>{% endfor %}</select></div>
+  <div><label for="data">Dia</label><input type="date" id="data" name="data" value="{{ dia }}"></div>
+  <div style="align-self:end"><button type="submit">Mostrar</button></div>
+</form>
+{% if f %}
+<h2>{{ f.nome }} — {{ dia|data_br }}</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Hora</th><th>Tipo</th><th>Origem</th><th>Observação</th><th>Corrigir</th></tr>
+{% for m in lista %}<tr>
+<td>{{ m.quando[11:16] }}</td>
+<td>{% if m.anulada %}<span class="etq erro">anulada</span>{% else %}{{ 'Entrada' if m.tipo == 'entrada' else 'Saída' }}{% endif %}</td>
+<td>{{ {'qr': 'QR code', 'cartao': 'Cartão', 'manual': 'Manual'}[m.origem] }}</td>
+<td class="pequeno">{{ m.justificativa or '' }}</td>
+<td>{% if not m.anulada %}
+<form method="post" action="/ponto/marcacoes/{{ m.id }}/anular">
+  <input type="text" name="nova_hora" placeholder="Nova hora (07:30) — ou deixe vazio para só anular" style="margin-bottom:.3rem">
+  <input type="text" name="justificativa" placeholder="Justificativa (obrigatória)" required minlength="5">
+  <button class="sec" type="submit">Alterar / anular</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nenhuma marcação neste dia.</td></tr>{% endfor %}
+</table></div>
+<h2>Incluir marcação que faltou</h2>
+<form method="post" action="/ponto/marcacoes/incluir" class="cartao" style="max-width:640px">
+  <input type="hidden" name="funcionario" value="{{ f.id }}"><input type="hidden" name="data" value="{{ dia }}">
+  <label for="hora">Hora <span class="dica">(ex.: 07:30)</span></label><input type="text" id="hora" name="hora" required style="max-width:10rem">
+  <label for="just">Justificativa <span class="dica">(obrigatória)</span></label><input type="text" id="just" name="justificativa" required minlength="5" placeholder="Ex.: esqueceu de bater a saída">
+  <p><button type="submit">Incluir marcação</button></p>
+</form>
+{% endif %}
+{% endblock %}

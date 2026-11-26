@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Ponto{% endblock %}
+{% block conteudo %}
+<h1>🕘 Ponto</h1>
+<div class="grade menu-grande">
+  <a href="/ponto/terminal"><span class="icone">📷</span><span class="nome">Terminal de ponto</span><span class="desc">Tela da entrada que lê o QR dos funcionários</span></a>
+  <a href="/ponto/funcionarios"><span class="icone">👥</span><span class="nome">Funcionários</span><span class="desc">Cadastro, QR e links</span></a>
+  <a href="/ponto/marcacoes"><span class="icone">✏️</span><span class="nome">Corrigir marcações</span><span class="desc">Incluir ou alterar com justificativa</span></a>
+  <a href="/ponto/relatorio"><span class="icone">📄</span><span class="nome">Relatório do mês</span><span class="desc">Folha de ponto para imprimir ou Excel</span></a>
+</div>
+<h2>Hoje, {{ hoje|data_br }}</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Funcionário</th><th>Marcações de hoje</th><th>Situação</th></tr>
+{% for s in situacao %}<tr><td>{{ s.f.nome }} <span class="pequeno">{{ s.f.cargo or '' }}</span></td><td>{{ s.marcas|join(' · ') or '—' }}</td>
+<td>{% if s.dentro %}<span class="etq ok">Na escola</span>{% elif s.marcas %}<span class="etq">Já saiu</span>{% else %}<span class="etq alerta">Sem registro</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="3" class="vazio">Nenhum funcionário cadastrado. <a href="/ponto/funcionarios/novo">Cadastrar</a></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

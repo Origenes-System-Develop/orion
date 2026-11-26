@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Livros atrasados' if so_atrasados else 'Livros emprestados' }}{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Livros atrasados' if so_atrasados else 'Livros emprestados' }}</h1>
+<p class="nao-imprimir">
+  {% if so_atrasados %}<a class="botao sec" href="/biblioteca/emprestados">Ver todos os emprestados</a>{% else %}<a class="botao sec" href="/biblioteca/atrasados">Ver só os atrasados</a>{% endif %}
+  <button class="sec" onclick="window.print()">🖨 Imprimir lista</button></p>
+<div class="tabela-rolar"><table>
+<tr><th>Aluno</th><th>Turma</th><th>Livro</th><th>Devolver até</th><th></th></tr>
+{% for e in lista %}<tr><td>{{ e.nome }}<br><span class="pequeno">RA {{ e.ra }}</span></td><td>{{ e.turma }}</td><td>{{ e.titulo }}<br><span class="pequeno">{{ e.codigo }}</span></td>
+<td>{{ e.data_prevista|data_br }} {% if e.atraso %}<span class="etq erro">{{ e.atraso }} dia(s) de atraso</span>{% endif %}</td>
+<td class="nao-imprimir"><a class="botao sec" href="/biblioteca/devolver?codigo={{ e.codigo }}">Receber</a></td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nenhum livro {{ 'atrasado' if so_atrasados else 'emprestado' }}. 🎉</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

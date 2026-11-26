@@ -1,0 +1,6 @@
+tests
+dados
+*.bat
+iniciar.sh
+.pytest_cache
+__pycache__

@@ -1,0 +1,7 @@
+{
+  "_como_usar": "Opcional. Em \"nomes\", troque o nome de uma matéria na ficha. Chave = nome na SED (sem acento, qualquer caixa). Valor = como aparecerá na ficha. Útil para nomes longos, que a coluna A comporta mal. Para ativar um exemplo, remova o '_exemplo_' do começo da chave.",
+  "nomes": {
+    "_exemplo_MODELAGEM E DESENVOLVIMENTO DE BANCO DE DADOS": "Modelagem de Banco de Dados",
+    "_exemplo_CARREIRA E COMPETÊNCIAS PARA O MERCADO DE TRABALHO EM DESENVOLVIMENTO DE SISTEMAS": "Carreira e Competências (DS)"
+  }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Importar alunos{% endblock %}
+{% block migalha %} · <a href="/alunos">Alunos</a>{% endblock %}
+{% block conteudo %}
+<h1>Importar alunos de uma planilha</h1>
+{% if resultado %}
+<div class="cartao confirma">
+  <p class="grande-numero">{{ resultado.novos }} novos · {{ resultado.atualizados }} atualizados</p>
+  {% if resultado.ignorados %}<p>{{ resultado.ignorados }} linha(s) ignorada(s).</p>{% endif %}
+  {% if resultado.problemas %}<ul>{% for p in resultado.problemas %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+  <a class="botao" href="/alunos">Ver alunos</a>
+</div>
+{% endif %}
+<div class="cartao">
+<p>Envie uma planilha Excel (.xlsx) ou CSV com as colunas: <b>RA, Dígito, UF, Nome, Nascimento, Turma</b>.
+Quem já existe (mesmo RA) é atualizado.</p>
+<p><a href="/alunos/modelo.xlsx">⬇ Baixar planilha modelo</a></p>
+<form method="post" action="/alunos/importar" enctype="multipart/form-data">
+  <input type="file" name="arquivo" accept=".xlsx,.csv" required>
+  <p><button class="grande" type="submit">Importar</button></p>
+</form></div>
+{% endblock %}

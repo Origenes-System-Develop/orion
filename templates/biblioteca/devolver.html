@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Receber devolução{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1>Receber devolução</h1>
+{% if emp %}
+<div class="cartao confirma">
+  <h2>{{ ex.titulo }} <span class="pequeno">({{ ex.codigo }})</span></h2>
+  <p>Emprestado para <b>{{ emp.nome }}</b> {{ ('— ' ~ emp.turma) if emp.turma else '' }}<br>
+  Em {{ emp.data_emprestimo|data_hora_br }} · devolver até <b>{{ emp.data_prevista|data_br }}</b>
+  {% if atraso %}<span class="etq erro">{{ atraso }} dia(s) de atraso</span>{% endif %}</p>
+  <form method="post" action="/biblioteca/devolver">
+    <input type="hidden" name="emprestimo_id" value="{{ emp.id }}">
+    <label for="estado">Como o livro voltou?</label>
+    <select id="estado" name="estado"><option value="disponivel">Bom estado — volta para a estante</option><option value="danificado">Danificado</option><option value="perdido">Perdido</option></select>
+    <p><button class="grande" name="acao" value="devolver" type="submit">✔ Confirmar devolução</button>
+    <button class="sec" name="acao" value="renovar" type="submit">Renovar por mais {{ prazo }} dias</button></p>
+  </form>
+</div>
+{% else %}
+<form method="get" class="cartao" style="max-width:640px">
+  <label for="codigo">Código do livro <span class="dica">(da etiqueta)</span></label>
+  <input type="text" id="codigo" name="codigo" autofocus required autocomplete="off">
+  <p><button class="grande" type="submit">Procurar</button></p>
+</form>
+{% endif %}
+{% endblock %}

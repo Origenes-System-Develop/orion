@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Configurações{% endblock %}
+{% block migalha %} · <a href="/admin">Administração</a>{% endblock %}
+{% block conteudo %}
+<h1>Configurações</h1>
+<form method="post" action="/admin/config" class="cartao" style="max-width:700px">
+{% for i in itens %}
+  <label for="{{ i.chave }}">{{ i.rotulo }}</label>
+  <input type="text" id="{{ i.chave }}" name="{{ i.chave }}" value="{{ i.valor }}" {{ 'inputmode=numeric' if i.tipo == 'numero' else '' }}>
+{% endfor %}
+<p><button class="grande" type="submit">Salvar</button></p>
+</form>
+{% endblock %}

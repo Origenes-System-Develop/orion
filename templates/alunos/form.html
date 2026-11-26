@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar aluno' if item else 'Cadastrar aluno' }}{% endblock %}
+{% block migalha %} · <a href="/alunos">Alunos</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar aluno' if item else 'Cadastrar aluno' }}</h1>
+<form method="post" action="/alunos/salvar" class="cartao" style="max-width:640px">
+  <input type="hidden" name="id" value="{{ item.id if item else '' }}">
+  <label for="nome">Nome completo</label><input type="text" id="nome" name="nome" value="{{ item.nome if item else '' }}" required>
+  <div class="linha">
+    <div><label for="ra">RA <span class="dica">(só números)</span></label><input type="text" id="ra" name="ra" inputmode="numeric" value="{{ item.ra if item else '' }}" required></div>
+    <div><label for="digito">Dígito</label><input type="text" id="digito" name="digito" maxlength="2" value="{{ item.digito if item and item.digito else '' }}"></div>
+    <div><label for="uf">UF do RA</label><input type="text" id="uf" name="uf" maxlength="2" value="{{ item.uf if item and item.uf else 'SP' }}"></div>
+  </div>
+  <div class="linha">
+    <div><label for="nascimento">Nascimento <span class="dica">(dia/mês/ano)</span></label><input type="text" id="nascimento" name="nascimento" placeholder="15/03/2010" value="{{ item.nascimento|data_br if item else '' }}"></div>
+    <div><label for="turma">Turma</label><input type="text" id="turma" name="turma" placeholder="2º A" value="{{ item.turma if item and item.turma else '' }}"></div>
+  </div>
+  <p><button class="grande" type="submit">Salvar</button> <a class="botao sec" href="/alunos">Cancelar</a></p>
+</form>
+{% endblock %}

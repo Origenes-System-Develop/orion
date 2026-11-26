@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar movimento{% endblock %}
+{% block migalha %} · <a href="/refeitorio">Refeitório</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ {'entrada': 'Chegou alimento', 'saida': 'Usei alimento', 'contagem': 'Conferi na prateleira'}[tipo] }}</h1>
+<form method="post" action="/refeitorio/movimento" class="cartao" style="max-width:700px">
+  <label for="tipo">O que aconteceu?</label>
+  <select id="tipo" name="tipo">{% for k, v in tipos.items() %}<option value="{{ k }}" {{ 'selected' if k == tipo else '' }}>{{ v }}</option>{% endfor %}</select>
+  <label for="alimento">Qual alimento?</label>
+  <select id="alimento" name="alimento" required><option value="">Escolha…</option>{% for a in alimentos %}<option value="{{ a.id }}" data-emb="{{ a.embalagem_nome or '' }}" data-un="{{ a.unidade }}" {{ 'selected' if a.id == alimento else '' }}>{{ a.nome }}</option>{% endfor %}</select>
+  <label for="quantidade">Quanto? <span class="dica" id="dica">Ex.: 2,5 kg · 500 g · 1 saco e 1/3 · meio saco</span></label>
+  <input type="text" id="quantidade" name="quantidade" required autocomplete="off">
+  <div id="campo-validade"><label for="validade">Validade <span class="dica">(opcional, dia/mês/ano)</span></label><input type="text" id="validade" name="validade" placeholder="31/12/2026"></div>
+  <label for="obs">Observação <span class="dica">(opcional)</span></label><input type="text" id="obs" name="obs">
+  <p><button class="grande" type="submit">Continuar</button> <a class="botao sec" href="/refeitorio">Cancelar</a></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+const alim = document.getElementById("alimento"), tipo = document.getElementById("tipo");
+function atualizar() {
+  const o = alim.selectedOptions[0];
+  const emb = o && o.dataset.emb ? " · " + o.dataset.emb : "";
+  const un = (o && o.dataset.un) || "kg", e = o && o.dataset.emb;
+  document.getElementById("dica").textContent = "Ex.: 2,5 " + un + (e ? " · 1 " + e + " e 1/3 · meio " + e : " · 500 g");
+  document.getElementById("campo-validade").style.display = tipo.value === "entrada" ? "block" : "none";
+}
+alim.addEventListener("change", atualizar); tipo.addEventListener("change", atualizar); atualizar();
+</script>
+{% endblock %}

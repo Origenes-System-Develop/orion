@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Biblioteca{% endblock %}
+{% block conteudo %}
+<h1>📚 Biblioteca</h1>
+<div class="estat">
+  <div class="cartao"><div class="grande-numero">{{ n.livros }}</div>títulos</div>
+  <div class="cartao"><div class="grande-numero">{{ n.exemplares }}</div>exemplares</div>
+  <div class="cartao"><div class="grande-numero">{{ n.emprestados }}</div>emprestados</div>
+  <div class="cartao"><div class="grande-numero" style="color:var(--erro)">{{ n.atrasados }}</div>atrasados</div>
+</div>
+<div class="grade menu-grande" style="margin-top:1rem">
+  <a href="/biblioteca/emprestar"><span class="icone">📤</span><span class="nome">Emprestar um livro</span></a>
+  <a href="/biblioteca/devolver"><span class="icone">📥</span><span class="nome">Receber devolução</span></a>
+  <a href="/biblioteca/atrasados"><span class="icone">⏰</span><span class="nome">Livros atrasados</span></a>
+  <a href="/biblioteca/livros"><span class="icone">🔎</span><span class="nome">Livros</span><span class="desc">Buscar e cadastrar</span></a>
+  <a href="/biblioteca/aluno"><span class="icone">🎒</span><span class="nome">Histórico do aluno</span></a>
+  <a href="/biblioteca/emprestados"><span class="icone">📋</span><span class="nome">Todos os emprestados</span></a>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Registro de ações{% endblock %}
+{% block migalha %} · <a href="/admin">Administração</a>{% endblock %}
+{% block conteudo %}
+<h1>Registro de ações</h1>
+<form method="get"><input type="search" name="busca" value="{{ busca }}" placeholder="Buscar por pessoa ou ação"> <button type="submit">Buscar</button></form>
+<div class="tabela-rolar"><table>
+<tr><th>Quando</th><th>Quem</th><th>Sistema</th><th>O quê</th></tr>
+{% for l in lista %}<tr><td>{{ l.quando|data_hora_br }}</td><td>{{ l.usuario_nome or '' }}</td><td>{{ l.modulo }}</td><td>{{ l.acao }}{% if l.detalhe %} — {{ l.detalhe }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Nada registrado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,139 @@
+/* Órion — visual institucional (azul, branco e laranja de destaque).
+   Textos grandes e botões grandes de propósito: o público é de todas as idades. */
+:root{
+  --azul:#1E4E8C; --azul-esc:#143a6b; --azul2:#4A90D9; --azul-cl:#e4eefa;
+  --fundo:#F2F6FB; --destaque:#F5A623; --destaque-esc:#d98b0b;
+  --texto:#1b2433; --cinza:#566275; --borda:#d3deec; --branco:#fff;
+  --ok:#17703a; --ok-fundo:#e6f4ea; --erro:#b3261e; --erro-fundo:#fdeceb;
+  --raio:12px; --sombra:0 1px 2px rgba(20,58,107,.08),0 4px 14px rgba(20,58,107,.07);
+}
+*{box-sizing:border-box}
+html{font-size:18px;scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;
+  min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--azul)}
+.pagina{flex:1}
+
+/* ---------- faixa superior + cabeçalho ---------- */
+.faixa{background:var(--azul-esc);color:#d9e6f7;font-size:.8rem;padding:.3rem 1rem}
+.faixa div{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cabecalho{background:#fff;border-bottom:4px solid var(--destaque);box-shadow:0 2px 8px rgba(20,58,107,.08);position:sticky;top:0;z-index:20}
+.cabecalho .miolo{max-width:1120px;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--azul);font-weight:800;font-size:1.5rem;letter-spacing:.3px}
+.marca .logo{width:2.4rem;height:2.4rem;border-radius:10px;background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;
+  display:grid;place-items:center;font-size:1.3rem;box-shadow:0 2px 6px rgba(30,78,140,.35)}
+.marca small{display:block;font-size:.72rem;font-weight:600;color:var(--cinza);letter-spacing:0;margin-top:-.25rem}
+.menu{display:flex;gap:.2rem;flex:1;flex-wrap:wrap}
+.menu a{color:var(--azul-esc);text-decoration:none;font-weight:600;font-size:.95rem;padding:.5rem .6rem;border-radius:8px;border-bottom:3px solid transparent}
+.menu a:hover{background:var(--azul-cl)}
+.menu a.ativo{background:var(--azul-cl);border-bottom-color:var(--destaque)}
+.usuario{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+.usuario a{text-decoration:none;font-weight:600}
+.usuario .sair{border:2px solid var(--azul);border-radius:8px;padding:.3rem .8rem}
+.usuario .sair:hover{background:var(--azul);color:#fff}
+
+/* ---------- título da página ---------- */
+.titulo-faixa{background:linear-gradient(120deg,var(--azul) 0%,#2a65ad 100%);color:#fff;padding:1.2rem 1rem 1.3rem}
+.titulo-faixa .miolo{max-width:1120px;margin:0 auto}
+.titulo-faixa h1{color:#fff;margin:.15rem 0 0;font-size:1.9rem}
+.migalha{font-size:.88rem;margin:0;color:#cfe0f6}
+.migalha a{color:#fff;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:1.2rem 1rem 3rem;width:100%}
+h1{font-size:1.8rem;margin:.4rem 0 1rem;color:var(--azul)}
+h2{font-size:1.3rem;margin:1.8rem 0 .7rem;color:var(--azul);padding-left:.6rem;border-left:5px solid var(--destaque)}
+h3{color:var(--azul)}
+
+/* ---------- avisos ---------- */
+.aviso{padding:.85rem 1.1rem;border-radius:var(--raio);margin:.7rem 0;font-size:1.05rem;border-left:8px solid var(--ok);background:var(--ok-fundo);box-shadow:var(--sombra)}
+.aviso.erro{border-color:var(--erro);background:var(--erro-fundo)}
+.aviso.info{border-color:var(--azul2);background:var(--azul-cl)}
+.alerta-inicio{background:#fff4dc;border-left:8px solid var(--destaque);padding:.85rem 1.1rem;border-radius:var(--raio);margin:.6rem 0;font-size:1.08rem;box-shadow:var(--sombra)}
+.alerta-inicio a{font-weight:700}
+
+/* ---------- cartões ---------- */
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:1.1rem 1.3rem;margin:.9rem 0;box-shadow:var(--sombra)}
+.cartao>h2:first-child,.cartao>h3:first-child{margin-top:0}
+.confirma{border:2px solid var(--destaque);background:#fffaf0}
+.estat{display:flex;gap:1rem;flex-wrap:wrap}.estat .cartao{flex:1;min-width:150px;text-align:center}
+.grande-numero{font-size:2.3rem;font-weight:800;color:var(--azul);line-height:1.1}
+
+/* ---------- grade de sistemas ---------- */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.menu-grande a{display:flex;flex-direction:column;gap:.35rem;background:#fff;color:var(--texto);text-decoration:none;border:1px solid var(--borda);
+  border-top:6px solid var(--azul);border-radius:var(--raio);padding:1.3rem 1.2rem;min-height:11rem;box-shadow:var(--sombra);transition:transform .12s,box-shadow .12s}
+.menu-grande a:hover,.menu-grande a:focus{transform:translateY(-3px);border-top-color:var(--destaque);box-shadow:0 8px 22px rgba(20,58,107,.18);outline:none}
+.menu-grande .icone{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--azul-cl);display:grid;place-items:center;font-size:1.7rem}
+.menu-grande .nome{font-size:1.3rem;font-weight:800;color:var(--azul)}
+.menu-grande .desc{font-size:.98rem;color:var(--cinza)}
+.menu-grande a::after{content:"Abrir →";margin-top:auto;font-weight:700;color:var(--azul2);font-size:.95rem}
+
+/* ---------- botões e formulários ---------- */
+.botao,button{display:inline-block;font:inherit;font-size:1.05rem;font-weight:700;padding:.75rem 1.4rem;margin:.3rem .3rem .3rem 0;border:2px solid var(--azul);
+  border-radius:10px;background:var(--azul);color:#fff;cursor:pointer;text-decoration:none;min-height:3rem;transition:background .12s}
+.botao:hover,button:hover{background:var(--azul-esc);border-color:var(--azul-esc)}
+.botao.sec,button.sec{background:#fff;color:var(--azul)}
+.botao.sec:hover,button.sec:hover{background:var(--azul-cl)}
+.botao.destaque,button.destaque{background:var(--destaque);border-color:var(--destaque);color:#1b2433}
+.botao.destaque:hover,button.destaque:hover{background:var(--destaque-esc);border-color:var(--destaque-esc)}
+.botao.perigo,button.perigo{background:var(--erro);border-color:var(--erro)}
+.botao.grande,button.grande{font-size:1.25rem;padding:1rem 2rem}
+button:disabled{opacity:.5;cursor:wait}
+label{display:block;font-weight:700;margin:1rem 0 .3rem}
+.dica{font-weight:400;color:var(--cinza);font-size:.9rem}
+input[type=text],input[type=password],input[type=search],input[type=number],input[type=date],input[type=month],input[type=time],input[type=file],select,textarea{
+  width:100%;font:inherit;font-size:1.1rem;padding:.7rem .85rem;border:2px solid var(--borda);border-radius:10px;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:4px solid rgba(245,166,35,.65);outline-offset:1px;border-color:var(--azul)}
+input[type=checkbox]{width:1.4rem;height:1.4rem;vertical-align:middle;margin-right:.5rem}
+.check{font-weight:400;display:block;margin:.55rem 0}
+.linha{display:flex;gap:1rem;flex-wrap:wrap}.linha>*{flex:1;min-width:180px}
+.acoes{margin:1rem 0}
+
+/* ---------- tabelas e etiquetas ---------- */
+table{width:100%;border-collapse:collapse;background:#fff;font-size:1rem;border-radius:var(--raio);overflow:hidden}
+th,td{padding:.7rem .8rem;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}
+th{background:var(--azul);color:#fff;font-weight:700;font-size:.92rem}
+tr:nth-child(even) td{background:#f7faff}
+.tabela-rolar{overflow-x:auto;border-radius:var(--raio);box-shadow:var(--sombra);border:1px solid var(--borda);background:#fff}
+.etq{display:inline-block;padding:.15rem .7rem;border-radius:1rem;font-size:.88rem;font-weight:700;background:var(--azul-cl);color:var(--azul)}
+.etq.ok{background:var(--ok-fundo);color:var(--ok)}.etq.erro{background:var(--erro-fundo);color:var(--erro)}.etq.alerta{background:#fff1d6;color:#8a5a00}
+.vazio{color:var(--cinza);padding:1.2rem;text-align:center}
+.pequeno{font-size:.9rem;color:var(--cinza)}
+.centro{text-align:center}
+
+/* ---------- passos (ficha de deliberação) ---------- */
+.passos{list-style:none;counter-reset:p;margin:0;padding:0}
+.passos li{counter-increment:p;position:relative;padding:.2rem 0 1rem 3.4rem;min-height:3rem}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--azul);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.passos li b{color:var(--azul)}
+
+/* ---------- ponto e etiquetas ---------- */
+#leitor{max-width:560px;margin:0 auto}
+.resultado-terminal{font-size:1.6rem;text-align:center;padding:1.2rem;border-radius:var(--raio);margin:1rem 0}
+.resultado-terminal.ok{background:var(--ok-fundo);color:var(--ok)}.resultado-terminal.erro{background:var(--erro-fundo);color:var(--erro)}
+.etiqueta{display:inline-block;width:6.2cm;height:3.4cm;border:1px dashed #888;padding:.2cm;margin:.1cm;text-align:center;font-size:9pt;vertical-align:top;overflow:hidden;background:#fff}
+.etiqueta svg{display:block;margin:0 auto}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--azul-esc);color:#c9dbf3;text-align:center;font-size:.88rem;padding:1.1rem 1rem;margin-top:2rem}
+.rodape strong{color:#fff}
+
+/* ---------- login ---------- */
+.entrada{max-width:480px;margin:2rem auto}
+.entrada .cartao{border-top:6px solid var(--destaque);padding:1.6rem}
+
+@media print{
+  .faixa,.cabecalho,.titulo-faixa,.nao-imprimir,.rodape,.migalha{display:none!important}
+  body{background:#fff;font-size:11pt;display:block}main{max-width:none;margin:0;padding:0}
+  .cartao,.tabela-rolar{border:none;box-shadow:none;padding:0}.aviso{display:none}html{font-size:14px}
+  table{font-size:10pt}th{background:#e4eefa;color:#000}.quebra{page-break-after:always}
+}
+@media (max-width:700px){
+  html{font-size:17px}
+  .menu{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}.menu a{white-space:nowrap}
+  .usuario{margin-left:auto}.titulo-faixa h1{font-size:1.5rem}
+  .faixa div span:last-child{display:none}
+}
+
+input[type=file]::file-selector-button{font:inherit;font-weight:700;background:var(--azul-cl);color:var(--azul);border:2px solid var(--azul);border-radius:8px;padding:.5rem 1rem;margin-right:1rem;cursor:pointer}
+.passos li{overflow-wrap:anywhere}

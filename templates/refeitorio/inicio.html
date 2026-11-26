@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Refeitório{% endblock %}
+{% block conteudo %}
+<h1>🍽️ Refeitório</h1>
+<div class="grade menu-grande">
+  <a href="/refeitorio/movimento?tipo=entrada"><span class="icone">📦</span><span class="nome">Chegou alimento</span><span class="desc">Registrar entrada no estoque</span></a>
+  <a href="/refeitorio/movimento?tipo=saida"><span class="icone">🍲</span><span class="nome">Usei alimento</span><span class="desc">Registrar saída do estoque</span></a>
+  <a href="/refeitorio/pedido"><span class="icone">🛒</span><span class="nome">Pedido</span><span class="desc">O que precisa comprar {% if n_falta %}({{ n_falta }}){% endif %}</span></a>
+</div>
+{% if vencendo %}
+<div class="alerta-inicio" style="margin-top:1rem"><b>⏳ Validade:</b> há produto vencido ou vencendo em {{ dias }} dias.
+  <ul>{% for v in vencendo %}<li><a href="/refeitorio/alimentos/{{ v.id }}">{{ v.nome }}</a> — {{ v.quantidade|numero_br(2) }} {{ v.unidade }}, validade {{ v.validade|data_br }} {% if v.vencido %}<span class="etq erro">vencido</span>{% endif %}</li>{% endfor %}</ul></div>
+{% endif %}
+<h2>Estoque</h2>
+<form method="get" style="margin-bottom:.6rem"><input type="search" name="busca" value="{{ busca }}" placeholder="Buscar alimento"> <button type="submit">Buscar</button>
+<a class="botao sec" href="/refeitorio/alimentos/novo">+ Novo alimento</a> <a class="botao sec" href="/refeitorio/historico">Histórico</a></form>
+<div class="tabela-rolar"><table>
+<tr><th>Alimento</th><th>Em estoque</th><th>Mínimo</th><th></th></tr>
+{% for i in itens %}<tr><td><a href="/refeitorio/alimentos/{{ i.id }}">{{ i.nome }}</a><br><span class="pequeno">{{ i.categoria or '' }}</span></td>
+<td>{{ i.texto }} {% if i.baixo %}<span class="etq erro">{{ 'acabou' if i.atual <= 0 else 'estoque baixo' }}</span>{% endif %}</td>
+<td>{{ i.estoque_min|numero_br(3) }} {{ i.unidade }}</td>
+<td><a class="botao sec" href="/refeitorio/alimentos/{{ i.id }}">Abrir</a></td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Nenhum alimento cadastrado. <a href="/refeitorio/alimentos/novo">Cadastrar o primeiro</a></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

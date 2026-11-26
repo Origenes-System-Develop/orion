@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Minha conta{% endblock %}
+{% block conteudo %}
+<h1>Minha conta</h1>
+<div class="cartao" style="max-width:560px">
+<p>Usuário: <b>{{ usuario.login }}</b></p>
+<h2>Trocar minha senha</h2>
+<form method="post" action="/conta">
+  <label for="atual">Senha atual</label><input type="password" id="atual" name="atual" required>
+  <label for="senha">Nova senha <span class="dica">(mínimo 6 caracteres)</span></label><input type="password" id="senha" name="senha" required>
+  <label for="senha2">Repita a nova senha</label><input type="password" id="senha2" name="senha2" required>
+  <p><button type="submit">Trocar senha</button></p>
+</form></div>
+{% endblock %}

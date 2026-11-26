@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar pessoa' if item else 'Cadastrar pessoa' }}{% endblock %}
+{% block migalha %} · <a href="/admin">Administração</a> · <a href="/admin/usuarios">Pessoas</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar pessoa' if item else 'Cadastrar pessoa' }}</h1>
+<form method="post" action="/admin/usuarios/salvar" class="cartao" style="max-width:640px">
+  <input type="hidden" name="id" value="{{ item.id if item else '' }}">
+  <label for="nome">Nome</label><input type="text" id="nome" name="nome" value="{{ item.nome if item else '' }}" required>
+  <label for="login">Usuário para entrar</label><input type="text" id="login" name="login" value="{{ item.login if item else '' }}" required>
+  <label for="senha">{{ 'Nova senha (deixe em branco para não mudar)' if item else 'Senha (mínimo 6 caracteres)' }}</label>
+  <input type="password" id="senha" name="senha" autocomplete="new-password" {{ '' if item else 'required' }}>
+  <label>Quais sistemas esta pessoa pode usar?</label>
+  {% for m in todos_modulos %}
+  <label class="check"><input type="checkbox" name="mod_{{ m.chave }}" {{ 'checked' if item and m.chave in item_modulos else '' }}> {{ m.icone }} {{ m.nome }}</label>
+  {% endfor %}
+  <label class="check"><input type="checkbox" name="admin" {{ 'checked' if item and item.admin else '' }}> <b>Administrador</b> (acessa tudo e gerencia as pessoas)</label>
+  <p><button class="grande" type="submit">Salvar</button> <a class="botao sec" href="/admin/usuarios">Cancelar</a></p>
+</form>
+{% endblock %}

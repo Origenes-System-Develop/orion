@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Cópia de segurança{% endblock %}
+{% block migalha %} · <a href="/admin">Administração</a>{% endblock %}
+{% block conteudo %}
+<h1>Cópia de segurança</h1>
+<div class="cartao">
+<p>Os dados ficam guardados no banco de dados online. Mesmo assim, é bom ter uma cópia sua:
+baixe uma por semana e guarde em um pen drive ou na nuvem da escola.</p>
+<p class="pequeno">A cópia tem nomes e dados de alunos e funcionários: não deixe em pasta pública nem mande por aplicativos.</p>
+<a class="botao grande destaque" href="/admin/backup/baixar">⬇ Baixar cópia agora</a>
+</div>
+<h2>Restaurar uma cópia</h2>
+<form method="post" action="/admin/backup/restaurar" enctype="multipart/form-data" class="cartao confirma"
+      onsubmit="return confirm('Isso troca TODOS os dados atuais pelos da cópia. Tem certeza?')">
+  <p><b>Atenção:</b> os dados atuais serão <b>substituídos</b>. Baixe uma cópia nova antes, por segurança.</p>
+  <input type="file" name="arquivo" accept=".zip" required>
+  <label class="check"><input type="checkbox" name="confirmo" value="sim"> Entendo e quero restaurar</label>
+  <button class="perigo" type="submit">Restaurar</button>
+</form>
+{% endblock %}

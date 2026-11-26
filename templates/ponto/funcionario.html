@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}{{ f.nome }}{% endblock %}
+{% block migalha %} · <a href="/ponto">Ponto</a> · <a href="/ponto/funcionarios">Funcionários</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ f.nome }} {% if not f.ativo %}<span class="etq erro">desativado</span>{% endif %}</h1>
+<p>{{ f.cargo or '' }} {{ ('· matrícula ' ~ f.matricula) if f.matricula else '' }}</p>
+<a class="botao sec" href="/ponto/funcionarios/{{ f.id }}/editar">Editar dados</a>
+<a class="botao sec" href="/ponto/marcacoes?funcionario={{ f.id }}">Ver marcações</a>
+
+<h2>Ponto pelo celular (recomendado)</h2>
+<div class="cartao">
+  <p>O funcionário abre este link no celular dele (ou escaneia o QR abaixo, <b>uma única vez</b>) e salva nos favoritos / na tela inicial. A página mostra um QR que muda a cada 30 segundos.</p>
+  <p style="word-break:break-all"><a href="{{ link }}">{{ link }}</a></p>
+  <div class="centro">{{ qr_link }}</div>
+  <form method="post" action="/ponto/funcionarios/{{ f.id }}/acao" onsubmit="return confirm('O link antigo vai parar de funcionar. Continuar?')">
+    <input type="hidden" name="acao" value="novo_link"><button class="sec" type="submit">Gerar novo link (perdeu o celular?)</button></form>
+</div>
+
+<h2>Cartão impresso (para quem não tem celular)</h2>
+<div class="cartao">
+{% if f.cartao_fixo %}
+  <p>Cartão ligado. <span class="pequeno">É menos seguro que o celular: quem tiver o cartão consegue bater o ponto.</span></p>
+  <div class="centro">{{ qr_cartao }}<p><b>{{ f.nome }}</b></p></div>
+  <button class="destaque nao-imprimir" onclick="window.print()">🖨 Imprimir cartão</button>
+  <form method="post" action="/ponto/funcionarios/{{ f.id }}/acao" style="display:inline"><input type="hidden" name="acao" value="novo_cartao"><button class="sec" type="submit">Gerar novo cartão</button></form>
+  <form method="post" action="/ponto/funcionarios/{{ f.id }}/acao" style="display:inline"><input type="hidden" name="acao" value="cartao_off"><button class="sec" type="submit">Desligar cartão</button></form>
+{% else %}
+  <p>Desligado.</p>
+  <form method="post" action="/ponto/funcionarios/{{ f.id }}/acao"><input type="hidden" name="acao" value="cartao_on"><button type="submit">Ligar cartão impresso</button></form>
+{% endif %}
+</div>
+
+<div class="acoes">
+<form method="post" action="/ponto/funcionarios/{{ f.id }}/acao" onsubmit="return confirm('{{ 'Reativar' if not f.ativo else 'Desativar' }} {{ f.nome|replace("'", "") }}?')">
+  <input type="hidden" name="acao" value="{{ 'ativar' if not f.ativo else 'desativar' }}">
+  <button class="sec" type="submit">{{ 'Reativar funcionário' if not f.ativo else 'Desativar funcionário' }}</button></form>
+</div>
+{% endblock %}

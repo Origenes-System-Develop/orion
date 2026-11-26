@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set sem_menu = true %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<h1>Olá, {{ usuario.nome.split(' ')[0] }}!</h1>
+<p style="font-size:1.15rem;margin-top:-.6rem;color:var(--cinza)">Escolha o que você quer fazer hoje.</p>
+{% for a in alertas %}<div class="alerta-inicio">⚠ {{ a.texto }} — <a href="{{ a.url }}">ver agora</a></div>{% endfor %}
+{% if modulos %}
+<div class="grade menu-grande" style="margin-top:1.2rem">
+  {% for m in modulos %}
+  <a href="{{ m.url }}"><span class="icone">{{ m.icone }}</span><span class="nome">{{ m.nome }}</span><span class="desc">{{ m.descricao }}</span></a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="cartao">Você ainda não tem nenhum sistema liberado. Peça ao administrador.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Relatório do mês{% endblock %}
+{% block migalha %} · <a href="/ponto">Ponto</a>{% endblock %}
+{% block conteudo %}
+<form method="get" class="cartao linha nao-imprimir">
+  <div><label for="mes">Mês</label><input type="month" id="mes" name="mes" value="{{ mes }}"></div>
+  <div><label for="funcionario">Funcionário</label>
+  <select id="funcionario" name="funcionario"><option value="0">Todos</option>{% for x in funcs %}<option value="{{ x.id }}" {{ 'selected' if funcionario == x.id else '' }}>{{ x.nome }}</option>{% endfor %}</select></div>
+  <div style="align-self:end"><button type="submit">Mostrar</button></div>
+</form>
+<p class="nao-imprimir"><button class="destaque" onclick="window.print()">🖨 Imprimir</button>
+<a class="botao sec" href="/ponto/relatorio.xlsx?mes={{ mes }}&funcionario={{ funcionario }}">⬇ Baixar Excel</a></p>
+{% for r in dados %}
+<section class="{{ 'quebra' if not loop.last else '' }}">
+<h1>{{ escola }}</h1>
+<h2>Folha de ponto — {{ nome_mes }}</h2>
+<p><b>{{ r.f.nome }}</b> {{ r.f.cargo or '' }}</p>
+<div class="tabela-rolar"><table>
+<tr><th>Dia</th><th></th>{% for i in range(colunas) %}<th>{{ 'Entrada' if i % 2 == 0 else 'Saída' }}</th>{% endfor %}<th>Total</th><th>Observações</th></tr>
+{% for d in r.dias %}<tr style="{{ 'background:#eee' if d.fim_semana else '' }}"><td>{{ d.dia }}</td><td>{{ d.semana }}</td>
+{% for i in range(colunas) %}<td>{{ d.horas[i] if i < d.horas|length else '' }}</td>{% endfor %}
+<td>{{ d.total }}{% if d.incompleto %} <span class="etq erro">⚠</span>{% endif %}</td><td class="pequeno">{{ d.obs }}</td></tr>{% endfor %}
+</table></div>
+<p>Dias com registro: <b>{{ r.dias_trabalhados }}</b> · Total de horas: <b>{{ r.total }}</b></p>
+<p class="pequeno">* = marcação incluída ou corrigida manualmente · ⚠ = dia com entrada sem saída</p>
+<p style="margin-top:2.5rem">______________________________ &nbsp;&nbsp;&nbsp; ______________________________<br>Assinatura do funcionário &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Assinatura do responsável</p>
+</section>
+{% else %}<p class="vazio">Nenhum funcionário.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}{{ livro.titulo }}{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a> · <a href="/biblioteca/livros">Livros</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ livro.titulo }}</h1>
+<div class="cartao">
+  <p>{{ livro.autor or 'Autor não informado' }}{% if livro.editora %} · {{ livro.editora }}{% endif %}{% if livro.ano %} · {{ livro.ano }}{% endif %}{% if livro.assunto %} · <span class="etq">{{ livro.assunto }}</span>{% endif %}</p>
+  <a class="botao sec" href="/biblioteca/livros/{{ livro.id }}/editar">Editar dados</a>
+  <a class="botao sec" href="/biblioteca/etiquetas?livro={{ livro.id }}">🏷 Imprimir etiquetas</a>
+</div>
+<h2>Exemplares</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Código</th><th>Situação</th><th></th></tr>
+{% for e in exemplares %}<tr><td><b>{{ e.codigo }}</b></td><td><span class="etq {{ 'ok' if e.estado == 'disponivel' else 'alerta' }}">{{ estados[e.estado] }}</span></td>
+<td>{% if e.estado == 'emprestado' %}<a class="botao sec" href="/biblioteca/devolver?codigo={{ e.codigo }}">Receber devolução</a>
+{% else %}<form method="post" action="/biblioteca/exemplar/{{ e.id }}/estado" style="display:inline">
+  <select name="estado" style="width:auto;display:inline-block">{% for k, v in estados.items() if k != 'emprestado' %}<option value="{{ k }}" {{ 'selected' if k == e.estado else '' }}>{{ v }}</option>{% endfor %}</select>
+  <button class="sec" type="submit">Mudar</button></form>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+<form method="post" action="/biblioteca/livros/{{ livro.id }}/exemplar" class="cartao">
+  <label for="q">Chegaram mais cópias? Quantas?</label><input type="number" id="q" name="quantidade" value="1" min="1" max="200" style="max-width:8rem">
+  <button type="submit">Adicionar</button>
+</form>
+<h2>Quem já pegou</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Aluno</th><th>Exemplar</th><th>Emprestado</th><th>Devolvido</th></tr>
+{% for h in historico %}<tr><td>{{ h.nome }} <span class="pequeno">{{ h.turma }}</span></td><td>{{ h.codigo }}</td><td>{{ h.data_emprestimo|data_br }}</td><td>{{ h.data_devolucao|data_br if h.data_devolucao else 'ainda não' }}</td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Nunca foi emprestado.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Pessoas e acessos{% endblock %}
+{% block migalha %} · <a href="/admin">Administração</a>{% endblock %}
+{% block conteudo %}
+<h1>Pessoas e acessos</h1>
+<a class="botao" href="/admin/usuarios/novo">+ Cadastrar pessoa</a>
+<div class="tabela-rolar"><table>
+<tr><th>Nome</th><th>Usuário</th><th>Acesso</th><th></th></tr>
+{% for p in lista %}
+<tr>
+ <td>{{ p.nome }} {% if not p.ativo %}<span class="etq erro">desativado</span>{% endif %}</td>
+ <td>{{ p.login }}</td>
+ <td>{% if p.admin %}<span class="etq alerta">Administrador</span>{% else %}
+   {% for m in todos_modulos %}{% if m.chave in p.modulos.split(',') %}<span class="etq">{{ m.nome }}</span> {% endif %}{% endfor %}{% endif %}</td>
+ <td><a class="botao sec" href="/admin/usuarios/{{ p.id }}">Editar</a>
+ {% if p.id != usuario.id %}
+ <form method="post" action="/admin/usuarios/{{ p.id }}/ativo" style="display:inline" onsubmit="return confirm('{{ 'Reativar' if not p.ativo else 'Desativar' }} {{ p.nome }}?')">
+   <input type="hidden" name="ativo" value="{{ 0 if p.ativo else 1 }}">
+   <button class="sec" type="submit">{{ 'Desativar' if p.ativo else 'Reativar' }}</button></form>
+ {% endif %}</td>
+</tr>
+{% endfor %}
+</table></div>
+{% endblock %}

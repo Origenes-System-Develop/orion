@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Emprestar livro{% endblock %}
+{% block migalha %} · <a href="/biblioteca">Biblioteca</a>{% endblock %}
+{% block conteudo %}
+<h1>Emprestar um livro</h1>
+<form method="post" action="/biblioteca/emprestar" class="cartao" style="max-width:640px">
+  <label for="codigo">Código do livro <span class="dica">(da etiqueta; pode usar o leitor de código)</span></label>
+  <input type="text" id="codigo" name="codigo" value="{{ codigo }}" autofocus required autocomplete="off">
+  <label for="ra">RA do aluno</label>
+  <input type="text" id="ra" name="ra" value="{{ ra }}" required inputmode="numeric" autocomplete="off">
+  <p id="aluno" class="pequeno"></p>
+  <label for="dias">Devolver em quantos dias?</label>
+  <input type="number" id="dias" name="dias" value="{{ prazo }}" min="1" max="120">
+  {% if pedir_liberacao %}<label class="check confirma cartao"><input type="checkbox" name="liberar" value="1"> <b>Liberar</b> mesmo assim (acima do limite ou com atraso)</label>{% endif %}
+  <p><button class="grande" type="submit">Emprestar</button></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+const ra = document.getElementById("ra");
+async function achar() {
+  const v = ra.value.trim(); const el = document.getElementById("aluno");
+  if (!v) { el.textContent = ""; return; }
+  const j = await (await fetch("/alunos/api/ra/" + encodeURIComponent(v))).json();
+  el.textContent = j.encontrado ? "✔ " + j.nome + (j.turma ? " — " + j.turma : "") : "Aluno não encontrado no cadastro.";
+}
+ra.addEventListener("change", achar); if (ra.value) achar();
+document.getElementById("codigo").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ra.focus(); } });
+</script>
+{% endblock %}

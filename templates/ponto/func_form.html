@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar funcionário' if item else 'Cadastrar funcionário' }}{% endblock %}
+{% block migalha %} · <a href="/ponto">Ponto</a> · <a href="/ponto/funcionarios">Funcionários</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar funcionário' if item else 'Cadastrar funcionário' }}</h1>
+<form method="post" action="/ponto/funcionarios/salvar" class="cartao" style="max-width:640px">
+  <input type="hidden" name="id" value="{{ item.id if item else '' }}">
+  <label for="nome">Nome completo</label><input type="text" id="nome" name="nome" value="{{ item.nome if item else '' }}" required autofocus>
+  <div class="linha">
+    <div><label for="cargo">Cargo</label><input type="text" id="cargo" name="cargo" value="{{ item.cargo or '' if item else '' }}"></div>
+    <div><label for="matricula">Matrícula <span class="dica">(opcional)</span></label><input type="text" id="matricula" name="matricula" value="{{ item.matricula or '' if item else '' }}"></div>
+  </div>
+  <label for="jornada">Jornada diária <span class="dica">(opcional, ex.: 08:00)</span></label>
+  <input type="text" id="jornada" name="jornada" value="{{ jornada or '' }}" style="max-width:10rem">
+  <p><button class="grande" type="submit">Salvar</button> <a class="botao sec" href="/ponto/funcionarios">Cancelar</a></p>
+</form>
+{% endblock %}

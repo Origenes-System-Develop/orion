@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}{{ a.nome }}{% endblock %}
+{% block migalha %} · <a href="/refeitorio">Refeitório</a>{% endblock %}
+{% block conteudo %}
+<h1>{{ a.nome }}</h1>
+<div class="cartao"><p>Em estoque agora:</p><div class="grande-numero">{{ atual_txt }}</div>
+<p class="pequeno">Mínimo: {{ a.estoque_min|numero_br(3) }} {{ a.unidade }}{% if a.embalagem_nome %} · 1 {{ a.embalagem_nome }} = {{ a.embalagem_qtd|numero_br(3) }} {{ a.unidade }}{% endif %}</p>
+<a class="botao" href="/refeitorio/movimento?alimento={{ a.id }}&tipo=entrada">📦 Chegou</a>
+<a class="botao" href="/refeitorio/movimento?alimento={{ a.id }}&tipo=saida">🍲 Usei</a>
+<a class="botao sec" href="/refeitorio/movimento?alimento={{ a.id }}&tipo=contagem">Conferi na prateleira</a>
+<a class="botao sec" href="/refeitorio/alimentos/{{ a.id }}/editar">Editar</a>
+<form method="post" action="/refeitorio/alimentos/{{ a.id }}/remover" style="display:inline" onsubmit="return confirm('Tirar este alimento da lista?')"><button class="sec" type="submit">Remover da lista</button></form></div>
+<h2>Movimentações</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Quando</th><th>O quê</th><th>Quantidade</th><th>Quem</th><th></th></tr>
+{% for m in movs %}<tr><td>{{ m.quando|data_hora_br }}</td><td>{{ tipos[m.tipo].split(' (')[0] }}{% if m.validade %}<br><span class="pequeno">validade {{ m.validade|data_br }}</span>{% endif %}{% if m.obs %}<br><span class="pequeno">{{ m.obs }}</span>{% endif %}</td>
+<td>{{ '+' if m.quantidade > 0 else '' }}{{ m.quantidade|numero_br(3) }} {{ a.unidade }}{% if m.texto and m.texto != 'estorno' %}<br><span class="pequeno">digitado: {{ m.texto }}</span>{% endif %}</td><td>{{ m.usuario_nome or '' }}</td>
+<td>{% if not (m.obs or '').startswith('Estorno') %}<form method="post" action="/refeitorio/movimento/{{ m.id }}/desfazer" onsubmit="return confirm('Desfazer este lançamento?')"><button class="sec" type="submit">Desfazer</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nenhuma movimentação.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

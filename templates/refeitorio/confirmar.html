@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar{% endblock %}
+{% block migalha %} · <a href="/refeitorio">Refeitório</a>{% endblock %}
+{% block conteudo %}
+<h1>Confira antes de salvar</h1>
+<div class="cartao confirma">
+  <p style="font-size:1.3rem"><b>{{ r.tipo_nome }}</b> — {{ r.alimento.nome }}</p>
+  <p>Você escreveu: <b>“{{ r.texto }}”</b><br>O Órion entendeu: <b>{{ r.qtd_txt }}</b></p>
+  <p>Estoque agora: {{ r.atual_txt }}<br>Estoque depois: <b>{{ r.depois_txt }}</b></p>
+  {% if r.validade %}<p>Validade: {{ r.validade|data_br }}</p>{% endif %}
+  <form method="post" action="/refeitorio/movimento">
+    <input type="hidden" name="alimento" value="{{ r.alimento.id }}"><input type="hidden" name="tipo" value="{{ r.tipo }}">
+    <input type="hidden" name="quantidade" value="{{ r.texto }}"><input type="hidden" name="validade" value="{{ r.validade|data_br if r.validade else '' }}">
+    <input type="hidden" name="obs" value="{{ r.obs }}"><input type="hidden" name="confirmado" value="1">
+    <button class="grande" type="submit">✔ Está certo, salvar</button>
+    <a class="botao sec grande" href="/refeitorio/movimento?alimento={{ r.alimento.id }}&tipo={{ r.tipo }}">Corrigir</a>
+  </form>
+</div>
+{% endblock %}

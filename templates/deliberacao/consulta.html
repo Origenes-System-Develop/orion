@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Ficha de deliberação{% endblock %}
+{% block conteudo %}
+<h1>Ficha de deliberação</h1>
+{% if not modelo_ok %}<div class="aviso erro">O modelo da ficha não foi encontrado (modulos/deliberacao/ficha/modelo.xlsx). Avise quem instalou o sistema.</div>{% endif %}
+
+<div class="cartao">
+  <h2>Como fazer a ficha de um aluno</h2>
+  <ol class="passos">
+    <li><b>Abra a consulta de boletim da SED</b> em outra aba:
+      <a href="https://sed.educacao.sp.gov.br/Boletim/BoletimEscolar" target="_blank" rel="noopener">sed.educacao.sp.gov.br/Boletim/BoletimEscolar</a>.
+      Digite o RA, a data de nascimento e as letras da imagem, como você já faz hoje.</li>
+    <li><b>Com o boletim aberto na tela, salve a página:</b> aperte <b>Ctrl + S</b>, escolha
+      <b>“Página da Web, somente HTML”</b> e salve na Área de Trabalho.</li>
+    <li><b>Envie o arquivo salvo aqui</b> (campo abaixo) e clique em <b>Gerar a ficha</b>.</li>
+  </ol>
+  <form method="post" action="/deliberacao/gerar" enctype="multipart/form-data" id="form">
+    <label for="arquivo">Arquivo salvo do boletim</label>
+    <input type="file" id="arquivo" name="arquivo" accept=".html,.htm,.txt,.json" required>
+    <input type="hidden" name="texto" id="texto">
+    <p class="pequeno" id="lendo"></p>
+    <button class="grande destaque" type="submit" id="enviar">Gerar a ficha</button>
+  </form>
+  <p class="pequeno">Dica: o Órion só lê o boletim; nada é enviado à SED. A senha ou o CAPTCHA da SED nunca passam por aqui.</p>
+</div>
+
+<h2>Últimas fichas</h2>
+<div class="tabela-rolar"><table>
+<tr><th>Quando</th><th>Aluno</th><th>Situação</th><th></th></tr>
+{% for f in recentes %}<tr><td>{{ f.quando|data_hora_br }}</td><td>{{ f.nome_aluno }} <span class="pequeno">RA {{ f.ra }}</span></td><td>{{ f.situacao }}</td>
+<td><a class="botao sec" href="/deliberacao/ficha/{{ f.id }}">Abrir</a></td></tr>
+{% else %}<tr><td colspan="4" class="vazio">Nenhuma ficha gerada ainda.</td></tr>{% endfor %}
+</table></div>
+<p><a href="/deliberacao/historico">Ver todo o histórico</a></p>
+{% endblock %}
+{% block scripts %}
+<script>
+// A página salva da SED pode ser grande (traz o brasão em imagem). O navegador pega só o
+// trecho do boletim e envia ele, para caber no limite de envio da Vercel (~4 MB).
+document.getElementById("form").addEventListener("submit", async function (ev) {
+  const inp = document.getElementById("arquivo");
+  if (!inp.files.length) return;
+  ev.preventDefault();
+  const botao = document.getElementById("enviar"); botao.disabled = true;
+  document.getElementById("lendo").textContent = "Lendo o arquivo…";
+  try {
+    const txt = await inp.files[0].text();
+    let achado = null;
+    const m = txt.match(/var\s+oBoletim\s*=\s*'([\s\S]*?)'\s*;\s*<\/script>/) ||
+              txt.match(/var\s+oBoletim\s*=\s*"([\s\S]*?)"\s*;\s*<\/script>/);
+    if (m) {
+      achado = m[1].replace(/(\\?")ImagemBrasao\1\s*:\s*\1[^"\\]*\1/, '$1ImagemBrasao$1:$1$1');
+    } else if (txt.trim().startsWith("{")) {
+      achado = txt;
+    }
+    if (achado) { document.getElementById("texto").value = "var oBoletim = '" + achado + "'; <" + "/script>"; inp.value = ""; }
+  } catch (e) { /* se falhar, envia o arquivo inteiro */ }
+  this.submit();
+});
+</script>
+{% endblock %}

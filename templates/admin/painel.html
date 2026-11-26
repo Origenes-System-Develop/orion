@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Administração{% endblock %}
+{% block conteudo %}
+<h1>Administração</h1>
+<div class="grade menu-grande">
+  <a href="/admin/usuarios"><span class="icone">👥</span><span class="nome">Pessoas e acessos</span><span class="desc">Quem pode entrar e em quais sistemas</span></a>
+  <a href="/admin/config"><span class="icone">⚙️</span><span class="nome">Configurações</span><span class="desc">Nome da escola, prazos e limites</span></a>
+  <a href="/admin/backup"><span class="icone">💾</span><span class="nome">Cópia de segurança</span><span class="desc">Baixar ou restaurar os dados</span></a>
+  <a href="/admin/registro"><span class="icone">📋</span><span class="nome">Registro de ações</span><span class="desc">Quem fez o quê e quando</span></a>
+</div>
+{% endblock %}

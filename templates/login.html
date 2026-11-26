@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set sem_menu = true %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="entrada"><div class="cartao">
+<h1>Entrar no Órion</h1>
+<form method="post" action="/login">
+  <input type="hidden" name="proximo" value="{{ proximo }}">
+  <label for="login">Usuário</label>
+  <input type="text" id="login" name="login" autocomplete="username" autofocus required>
+  <label for="senha">Senha</label>
+  <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+  <p><button class="grande" type="submit">Entrar</button></p>
+</form>
+</div></div>
+{% endblock %}
