@@ -35,5 +35,13 @@
 </div>
 <footer class="rodape nao-imprimir"><strong>Órion</strong> · {{ escola }}<br>Se algo não funcionar, procure a pessoa responsável pelo sistema.</footer>
 {% block scripts %}{% endblock %}
+<script>
+document.addEventListener("submit", function (e) {
+  var f = e.target;
+  if (f.dataset.enviando) { e.preventDefault(); return; }
+  f.dataset.enviando = "1";
+  setTimeout(function () { delete f.dataset.enviando; }, 8000);
+});
+</script>
 </body>
 </html>

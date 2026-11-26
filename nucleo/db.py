@@ -247,6 +247,8 @@ def preparar():
     try:
         if c.pg:
             # Postgres não aceita vários comandos num só execute com parâmetros: um a um.
+            # Várias cópias do Órion podem acordar juntas na Vercel: uma de cada vez cria as tabelas.
+            c.con.execute("SELECT pg_advisory_xact_lock(4207)")
             sem_comentarios = re.sub(r"--[^\n]*", "", _esquema("postgres"))
             for cmd in [x.strip() for x in sem_comentarios.split(";") if x.strip()]:
                 c.con.execute(cmd)

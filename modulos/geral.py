@@ -37,8 +37,14 @@ def primeiro_acesso_salvar(request: Request, escola: str = Form(""), nome: str =
         return ir("/primeiro-acesso")
     if escola.strip():
         db.set_config("escola_nome", escola.strip())
-    uid = db.executar("INSERT INTO usuarios(nome, login, senha_hash, admin) VALUES (?, ?, ?, 1)",
-                      (nome.strip(), login.strip().lower(), hash_senha(senha)))
+    try:
+        uid = db.executar("INSERT INTO usuarios(nome, login, senha_hash, admin) VALUES (?, ?, ?, 1)",
+                          (nome.strip(), login.strip().lower(), hash_senha(senha)))
+    except Exception:
+        if tem_usuarios():  # o botão foi clicado duas vezes: a conta já foi criada
+            avisar(request, "O administrador já foi criado. Entre com o usuário e a senha.")
+            return ir("/login")
+        raise
     request.session.clear()
     request.session["uid"] = uid
     avisar(request, "Pronto! O administrador foi criado. Agora cadastre as outras pessoas em "
