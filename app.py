@@ -47,7 +47,8 @@ app.add_middleware(SessionMiddleware, secret_key=segredo_da_sessao(), max_age=60
                    same_site="lax", https_only=NA_VERCEL, session_cookie="orion_sessao")
 
 pasta_estatica = RAIZ / "public" / "static"  # na Vercel, public/ é servido direto pela CDN
-app.mount("/static", StaticFiles(directory=pasta_estatica), name="static")
+if pasta_estatica.is_dir():  # na Vercel a pasta não vai junto da função; a CDN serve /static/
+    app.mount("/static", StaticFiles(directory=pasta_estatica), name="static")
 
 for r in (geral.rota, admin.rota, alunos.rota, deliberacao.rota, biblioteca.rota, ponto.rota,
           refeitorio.rota):
