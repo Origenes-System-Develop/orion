@@ -4,26 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1E4E8C">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("orion-tema")||"claro"}catch(e){document.documentElement.dataset.tema="claro"}</script>
 <title>{% block titulo %}Órion{% endblock %} — {{ escola }}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E4E8C'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23F5A623'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/orion.css">
 {% block cabecalho %}{% endblock %}
 </head>
-<body>
-<div class="faixa nao-imprimir"><div><span>{{ escola }}</span><span>Sistema de gestão escolar</span></div></div>
-<header class="cabecalho">
-  <div class="miolo">
-    <a class="marca" href="/"><span class="logo">✦</span><span>Órion<small>Gestão da escola</small></span></a>
-    {% if usuario %}
-    <nav class="menu" aria-label="Sistemas">
-      <a href="/" class="{{ 'ativo' if request.url.path == '/' }}">Início</a>
-      {% for m in modulos %}<a href="{{ m.url }}" class="{{ 'ativo' if request.url.path.startswith(m.url) }}">{{ m.curto or m.nome }}</a>{% endfor %}
-      {% if usuario.admin %}<a href="/admin" class="{{ 'ativo' if request.url.path.startswith('/admin') }}">Administração</a>{% endif %}
-    </nav>
-    <div class="usuario"><a href="/conta">{{ usuario.nome.split(' ')[0] }}</a><a class="sair" href="/sair">Sair</a></div>
-    {% endif %}
+<body class="{{ '' if usuario else 'sem-lateral' }}">
+{% if usuario %}
+<div class="barra-celular nao-imprimir">
+  <button type="button" class="btn-icone" id="abrir-menu" aria-label="Abrir o menu">☰</button>
+  <a class="marca" href="/"><span class="logo">✦</span><span>Órion</span></a>
+</div>
+{% endif %}
+<div class="estrutura">
+{% if usuario %}
+<aside class="lateral nao-imprimir" id="lateral">
+  <div class="lateral-topo">
+    <a class="marca" href="/"><span class="logo">✦</span><span>Órion</span></a>
+    <button type="button" class="btn-icone btn-recolher" id="recolher" aria-label="Recolher ou abrir o menu" title="Recolher o menu">◧</button>
   </div>
-</header>
+  <nav class="menu" aria-label="Sistemas">
+    <a href="/" class="{{ 'ativo' if request.url.path == '/' }}"><span class="ico">🏠</span><span class="rot">Início</span></a>
+    {% for m in modulos %}<a href="{{ m.url }}" class="{{ 'ativo' if request.url.path.startswith(m.url) }}"><span class="ico">{{ m.icone }}</span><span class="rot">{{ m.curto or m.nome }}</span></a>{% endfor %}
+    {% if usuario.admin %}<a href="/admin" class="{{ 'ativo' if request.url.path.startswith('/admin') }}"><span class="ico">⚙️</span><span class="rot">Administração</span></a>{% endif %}
+  </nav>
+  <div class="lateral-rodape">
+    <button type="button" class="tema-btn" id="tema" title="Trocar o tema"><span>🎨</span> <span class="rot">Tema: claro</span></button>
+    <div class="usuario"><span class="avatar">{{ usuario.nome[:1] | upper }}</span><a class="nome-u" href="/conta">{{ usuario.nome.split(' ')[0] }}</a><a class="sair" href="/sair">Sair</a></div>
+  </div>
+</aside>
+{% endif %}
+<div class="conteudo">
 <div class="pagina">
 {% if usuario and not sem_menu and request.url.path != '/' %}
 <div class="titulo-faixa nao-imprimir"><div class="miolo"><p class="migalha"><a href="/">Início</a>{% block migalha %}{% endblock %}</p></div></div>
@@ -33,7 +45,9 @@
 {% block conteudo %}{% endblock %}
 </main>
 </div>
-<footer class="rodape nao-imprimir"><strong>Órion</strong> · {{ escola }}<br>Se algo não funcionar, procure a pessoa responsável pelo sistema.</footer>
+{% if usuario %}<footer class="rodape nao-imprimir"><strong>Órion</strong> · {{ escola }}<br>Se algo não funcionar, procure a pessoa responsável pelo sistema.</footer>{% endif %}
+</div>
+</div>
 {% block scripts %}{% endblock %}
 <script>
 document.addEventListener("submit", function (e) {
@@ -42,6 +56,29 @@ document.addEventListener("submit", function (e) {
   f.dataset.enviando = "1";
   setTimeout(function () { delete f.dataset.enviando; }, 8000);
 });
+
+(function () {
+  var raiz = document.documentElement, rot = {claro: "claro", escuro: "escuro", auto: "igual ao aparelho"};
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var tema = document.getElementById("tema");
+  function mostrar() { if (tema) tema.querySelector(".rot").textContent = "Tema: " + rot[raiz.dataset.tema]; }
+  if (tema) tema.addEventListener("click", function () {
+    var prox = {claro: "escuro", escuro: "auto", auto: "claro"}[raiz.dataset.tema] || "claro";
+    raiz.dataset.tema = prox; guardar("orion-tema", prox); mostrar();
+  });
+  mostrar();
+  var lat = document.getElementById("lateral");
+  if (lat) {
+    if (ler("orion-menu") === "fechado") lat.classList.add("lateral-fechada");
+    document.getElementById("recolher").addEventListener("click", function () {
+      lat.classList.toggle("lateral-fechada");
+      guardar("orion-menu", lat.classList.contains("lateral-fechada") ? "fechado" : "aberto");
+    });
+    var ab = document.getElementById("abrir-menu");
+    if (ab) ab.addEventListener("click", function () { document.body.classList.toggle("menu-aberto"); });
+  }
+})();
 </script>
 </body>
 </html>

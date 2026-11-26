@@ -2,8 +2,13 @@
 {% set sem_menu = true %}
 {% block titulo %}Início{% endblock %}
 {% block conteudo %}
-<h1>Olá, {{ usuario.nome.split(' ')[0] }}!</h1>
-<p style="font-size:1.15rem;margin-top:-.6rem;color:var(--cinza)">Escolha o que você quer fazer hoje.</p>
+<div class="saudacao">
+  <span class="avatar-g">{{ usuario.nome[:1] | upper }}</span>
+  <div>
+    <h1 id="saud">Olá, {{ usuario.nome.split(' ')[0] }}</h1>
+    <p id="data-hoje">Escolha o que você quer fazer hoje.</p>
+  </div>
+</div>
 {% for a in alertas %}<div class="alerta-inicio">⚠ {{ a.texto }} — <a href="{{ a.url }}">ver agora</a></div>{% endfor %}
 {% if modulos %}
 <div class="grade menu-grande" style="margin-top:1.2rem">
@@ -14,4 +19,11 @@
 {% else %}
 <div class="cartao">Você ainda não tem nenhum sistema liberado. Peça ao administrador.</div>
 {% endif %}
+<script>
+(function () {
+  var d = new Date(), h = d.getHours();
+  var g = document.getElementById("saud"); g.textContent = g.textContent.replace(/^Olá/, h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite");
+  document.getElementById("data-hoje").textContent = d.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"}) + " · Escolha o que você quer fazer hoje.";
+})();
+</script>
 {% endblock %}
